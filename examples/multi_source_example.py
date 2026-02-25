@@ -48,7 +48,9 @@ async def handle_event(event: StreamEvent) -> None:
             if isinstance(payload, VehiclePosition):
                 print(f"{ts} [GTFS] Vehicle {payload.vehicle_id} on route {payload.route_id}")
             elif isinstance(payload, TripUpdate):
-                print(f"{ts} [GTFS] Trip {payload.trip_id}: {len(payload.stop_time_updates)} updates")
+                print(
+                    f"{ts} [GTFS] Trip {payload.trip_id}: {len(payload.stop_time_updates)} updates"
+                )
             elif isinstance(payload, ServiceAlert):
                 print(f"{ts} [GTFS ALERT] {payload.header[:60]}")
 

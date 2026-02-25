@@ -18,7 +18,6 @@ from dotenv import load_dotenv
 from streams.news import NewsStream
 from streams.utils.logging import setup_logging
 
-
 load_dotenv()
 
 _COUNTDOWN_ACTIVE = False

@@ -1,6 +1,5 @@
 """Tests for News API stream and models."""
 
-import asyncio
 from datetime import datetime
 from unittest.mock import AsyncMock, patch, MagicMock
 
@@ -79,8 +78,8 @@ async def test_news_stream_fetch_batch():
         MockClient.return_value = mock_client
 
         # Also patch the rate limiter
-        from streams.news import client as news_client
         from streams.config import NewsConfig
+
         stream = NewsStream.__new__(NewsStream)
         stream._queries = ["AI"]
         stream._language = "en"
@@ -90,6 +89,7 @@ async def test_news_stream_fetch_batch():
         stream._seen_set = set()
 
         from streams.utils.rate_limiter import TokenBucketRateLimiter
+
         stream._rate_limiter = TokenBucketRateLimiter(rate=1000.0)
 
         batch = await stream._fetch_batch()

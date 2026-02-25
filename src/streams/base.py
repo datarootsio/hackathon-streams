@@ -6,7 +6,7 @@ import asyncio
 import logging
 from abc import ABC, abstractmethod
 from collections import deque
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import AsyncGenerator, Callable, Generic, TypeVar
 
@@ -115,7 +115,9 @@ class BaseStream(ABC, Generic[T]):
             except asyncio.CancelledError:
                 return
             except Exception:
-                logger.exception("%s: unexpected error, reconnecting in %.1fs", self.source_name, delay)
+                logger.exception(
+                    "%s: unexpected error, reconnecting in %.1fs", self.source_name, delay
+                )
                 await asyncio.sleep(delay)
                 delay = min(delay * 2, self._backoff_cap)
             else:

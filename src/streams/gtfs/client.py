@@ -67,17 +67,11 @@ class GTFSStream(PollingStream[GTFSEntity]):
             for entity in feed.entity:
                 try:
                     if entity.HasField("vehicle"):
-                        entities.append(
-                            VehiclePosition.from_entity(entity, self._config.feed_id)
-                        )
+                        entities.append(VehiclePosition.from_entity(entity, self._config.feed_id))
                     elif entity.HasField("trip_update"):
-                        entities.append(
-                            TripUpdate.from_entity(entity, self._config.feed_id)
-                        )
+                        entities.append(TripUpdate.from_entity(entity, self._config.feed_id))
                     elif entity.HasField("alert"):
-                        entities.append(
-                            ServiceAlert.from_entity(entity, self._config.feed_id)
-                        )
+                        entities.append(ServiceAlert.from_entity(entity, self._config.feed_id))
                 except Exception:
                     logger.debug("Failed to parse GTFS entity %s", entity.id, exc_info=True)
 

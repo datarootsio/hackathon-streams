@@ -8,7 +8,6 @@ Run with:
 """
 
 import asyncio
-import sys
 
 from dotenv import load_dotenv
 
@@ -84,15 +83,11 @@ async def main() -> None:
             _print_event(
                 f"{ts} [TRIP] {entity.trip_id}"
                 f" route={entity.route_id}"
-                f" stops={len(entity.stop_time_updates)}"
-                + (f" delays={delays}" if delays else "")
+                f" stops={len(entity.stop_time_updates)}" + (f" delays={delays}" if delays else "")
             )
 
         elif isinstance(entity, ServiceAlert):
-            _print_event(
-                f"{ts} [ALERT] {entity.alert_id}"
-                f" [{entity.effect}] {entity.header[:80]}"
-            )
+            _print_event(f"{ts} [ALERT] {entity.alert_id} [{entity.effect}] {entity.header[:80]}")
 
 
 if __name__ == "__main__":

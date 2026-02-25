@@ -5,10 +5,12 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from streams.gtfs.models import VehiclePosition, TripUpdate, ServiceAlert, Position, StopTimeUpdate
+from streams.gtfs.models import VehiclePosition, TripUpdate, ServiceAlert
 
 
-def _make_vehicle_entity(vehicle_id="bus_001", lat=40.7, lon=-74.0, trip_id="trip_1", route_id="M1"):
+def _make_vehicle_entity(
+    vehicle_id="bus_001", lat=40.7, lon=-74.0, trip_id="trip_1", route_id="M1"
+):
     entity = MagicMock()
     entity.id = vehicle_id
     entity.HasField.side_effect = lambda f: f == "vehicle"

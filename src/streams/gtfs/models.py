@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Union
 
@@ -19,10 +19,10 @@ class Position:
 class StopTimeUpdate:
     stop_id: str
     stop_sequence: int | None
-    arrival_delay: int | None    # seconds
+    arrival_delay: int | None  # seconds
     departure_delay: int | None  # seconds
-    arrival_time: int | None     # unix timestamp
-    departure_time: int | None   # unix timestamp
+    arrival_time: int | None  # unix timestamp
+    departure_time: int | None  # unix timestamp
 
 
 @dataclass(frozen=True)
@@ -58,9 +58,13 @@ class VehiclePosition:
         # Decode enum names
         status_map = {0: "INCOMING_AT", 1: "STOPPED_AT", 2: "IN_TRANSIT_TO"}
         occupancy_map = {
-            0: "EMPTY", 1: "MANY_SEATS_AVAILABLE", 2: "FEW_SEATS_AVAILABLE",
-            3: "STANDING_ROOM_ONLY", 4: "CRUSHED_STANDING_ROOM_ONLY",
-            5: "FULL", 6: "NOT_ACCEPTING_PASSENGERS",
+            0: "EMPTY",
+            1: "MANY_SEATS_AVAILABLE",
+            2: "FEW_SEATS_AVAILABLE",
+            3: "STANDING_ROOM_ONLY",
+            4: "CRUSHED_STANDING_ROOM_ONLY",
+            5: "FULL",
+            6: "NOT_ACCEPTING_PASSENGERS",
         }
 
         return cls(
@@ -95,14 +99,16 @@ class TripUpdate:
 
         updates = []
         for stu in tu.stop_time_update:
-            updates.append(StopTimeUpdate(
-                stop_id=stu.stop_id,
-                stop_sequence=stu.stop_sequence if stu.HasField("stop_sequence") else None,
-                arrival_delay=stu.arrival.delay if stu.HasField("arrival") else None,
-                departure_delay=stu.departure.delay if stu.HasField("departure") else None,
-                arrival_time=stu.arrival.time if stu.HasField("arrival") else None,
-                departure_time=stu.departure.time if stu.HasField("departure") else None,
-            ))
+            updates.append(
+                StopTimeUpdate(
+                    stop_id=stu.stop_id,
+                    stop_sequence=stu.stop_sequence if stu.HasField("stop_sequence") else None,
+                    arrival_delay=stu.arrival.delay if stu.HasField("arrival") else None,
+                    departure_delay=stu.departure.delay if stu.HasField("departure") else None,
+                    arrival_time=stu.arrival.time if stu.HasField("arrival") else None,
+                    departure_time=stu.departure.time if stu.HasField("departure") else None,
+                )
+            )
 
         return cls(
             feed_id=feed_id,
@@ -132,15 +138,29 @@ class ServiceAlert:
     def from_entity(cls, entity, feed_id: str) -> "ServiceAlert":
         alert = entity.alert
         cause_map = {
-            1: "UNKNOWN_CAUSE", 2: "OTHER_CAUSE", 3: "TECHNICAL_PROBLEM",
-            4: "STRIKE", 5: "DEMONSTRATION", 6: "ACCIDENT", 7: "HOLIDAY",
-            8: "WEATHER", 9: "MAINTENANCE", 10: "CONSTRUCTION",
-            11: "POLICE_ACTIVITY", 12: "MEDICAL_EMERGENCY",
+            1: "UNKNOWN_CAUSE",
+            2: "OTHER_CAUSE",
+            3: "TECHNICAL_PROBLEM",
+            4: "STRIKE",
+            5: "DEMONSTRATION",
+            6: "ACCIDENT",
+            7: "HOLIDAY",
+            8: "WEATHER",
+            9: "MAINTENANCE",
+            10: "CONSTRUCTION",
+            11: "POLICE_ACTIVITY",
+            12: "MEDICAL_EMERGENCY",
         }
         effect_map = {
-            1: "NO_SERVICE", 2: "REDUCED_SERVICE", 3: "SIGNIFICANT_DELAYS",
-            4: "DETOUR", 5: "ADDITIONAL_SERVICE", 6: "MODIFIED_SERVICE",
-            7: "OTHER_EFFECT", 8: "UNKNOWN_EFFECT", 9: "STOP_MOVED",
+            1: "NO_SERVICE",
+            2: "REDUCED_SERVICE",
+            3: "SIGNIFICANT_DELAYS",
+            4: "DETOUR",
+            5: "ADDITIONAL_SERVICE",
+            6: "MODIFIED_SERVICE",
+            7: "OTHER_EFFECT",
+            8: "UNKNOWN_EFFECT",
+            9: "STOP_MOVED",
         }
 
         header = ""
@@ -154,15 +174,9 @@ class ServiceAlert:
                 description = translation.text
                 break
 
-        periods = tuple(
-            (p.start, p.end) for p in alert.active_period
-        )
-        route_ids = tuple(
-            ie.route_id for ie in alert.informed_entity if ie.route_id
-        )
-        stop_ids = tuple(
-            ie.stop_id for ie in alert.informed_entity if ie.stop_id
-        )
+        periods = tuple((p.start, p.end) for p in alert.active_period)
+        route_ids = tuple(ie.route_id for ie in alert.informed_entity if ie.route_id)
+        stop_ids = tuple(ie.stop_id for ie in alert.informed_entity if ie.stop_id)
 
         return cls(
             feed_id=feed_id,

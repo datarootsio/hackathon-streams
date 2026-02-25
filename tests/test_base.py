@@ -6,7 +6,7 @@ from typing import AsyncGenerator
 
 import pytest
 
-from streams.base import BaseStream, PollingStream, StreamEvent, StreamError
+from streams.base import BaseStream, PollingStream, StreamEvent
 
 
 class _CounterStream(BaseStream[int]):
@@ -60,6 +60,7 @@ class _BatchStream(PollingStream[str]):
 
 
 # ----- BaseStream tests -----
+
 
 @pytest.mark.asyncio
 async def test_stream_event_fields():
@@ -133,6 +134,7 @@ async def test_stream_reconnects_after_error():
 
 
 # ----- PollingStream tests -----
+
 
 @pytest.mark.asyncio
 async def test_polling_stream_yields_items():
