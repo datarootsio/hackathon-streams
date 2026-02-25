@@ -9,8 +9,13 @@ Run with:
 
 import asyncio
 
+from dotenv import load_dotenv
+
 from streams.reddit import RedditStream, RedditPost, RedditComment
 from streams.utils.logging import setup_logging
+
+
+load_dotenv()
 
 
 async def main() -> None:

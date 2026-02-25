@@ -9,8 +9,13 @@ Run with:
 
 import asyncio
 
+from dotenv import load_dotenv
+
 from streams.news import NewsStream
 from streams.utils.logging import setup_logging
+
+
+load_dotenv()
 
 
 async def main() -> None:

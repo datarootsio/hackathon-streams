@@ -9,8 +9,13 @@ Run with:
 
 import asyncio
 
+from dotenv import load_dotenv
+
 from streams.gtfs import GTFSStream, VehiclePosition, TripUpdate, ServiceAlert
 from streams.utils.logging import setup_logging
+
+
+load_dotenv()
 
 
 async def main() -> None:
