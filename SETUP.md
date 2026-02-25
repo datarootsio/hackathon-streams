@@ -7,7 +7,7 @@
 | Wikipedia | ✅ | None | — | Free |
 | GTFS-RT — MBTA (default) | ✅ | None | — | Free |
 | GTFS-RT — Translink Brisbane | ✅ | None | — | Free |
-| News API | ⏳ needs key | API key | ~2 min | Free (100 req/day) |
+| News API | ✅ | API key | ~2 min | Free (100 req/day) |
 | Reddit | ⏳ needs key | OAuth app | ~5 min | Free |
 | GTFS-RT — NYC MTA | ⏳ needs key | API key | ~5 min | Free |
 | GTFS-RT — Bay Area 511 | ⏳ needs key | API key | ~2 min | Free |
@@ -98,7 +98,7 @@ Available Translink feeds:
 
 ---
 
-## ⏳ News API — key required
+## ✅ News API — tested
 
 ### 1. Register
 
@@ -118,6 +118,22 @@ NEWS_API_KEY=your_key_here
 
 ```bash
 uv run python examples/news_example.py
+```
+
+Verified output:
+
+```
+10:51:06 [artificial intelligence] BusinessLine
+  IIT-M professor B Ravindran appointed to UN's scientific panel on AI
+  Published: 2026-02-24 10:50
+
+10:51:06 [artificial intelligence] Financial Post
+  Verisure CEO Sees More Reward Than Risk in AI Adoption
+  Published: 2026-02-24 10:42
+
+10:51:06 [climate change] Reuters
+  UK's energy minister says North Sea oil transition is 'inevitable'
+  Published: 2026-02-24 09:15
 ```
 
 ### Free tier limits
