@@ -36,8 +36,10 @@ async def main() -> None:
             f"{event.received_at.strftime('%H:%M:%S')} | "
             f"{edit.title:<50} | "
             f"{delta_str:>12} | "
-            f"{edit.user}{bot_tag}{new_tag}{minor_tag}"
+            f"{edit.user}{bot_tag}{new_tag}{minor_tag} | "
+            f"{edit.page_url}"
         )
+
         if edit.comment:
             print(f"  ↳ {edit.comment[:100]}")
 

@@ -9,7 +9,7 @@ from google.transit import gtfs_realtime_pb2
 
 from streams.base import PollingStream
 from streams.config import GTFSConfig
-from streams.gtfs.models import GTFSEntity, VehiclePosition, TripUpdate, ServiceAlert
+from streams.gtfs.models import GTFSEntity, ServiceAlert, TripUpdate, VehiclePosition
 
 logger = logging.getLogger(__name__)
 

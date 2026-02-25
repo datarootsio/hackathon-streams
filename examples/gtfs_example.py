@@ -12,9 +12,8 @@ import sys
 
 from dotenv import load_dotenv
 
-from streams.gtfs import GTFSStream, VehiclePosition, TripUpdate, ServiceAlert
+from streams.gtfs import GTFSStream, ServiceAlert, TripUpdate, VehiclePosition
 from streams.utils.logging import setup_logging
-
 
 load_dotenv()
 
@@ -34,6 +33,7 @@ async def main() -> None:
     setup_logging()
 
     stream = GTFSStream()
+    stream.poll_interval = 10.0
     poll_interval = stream.poll_interval
 
     print(f"Polling GTFS feed: {stream._config.feed_url}")
