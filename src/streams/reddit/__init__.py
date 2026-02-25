@@ -1,6 +1,6 @@
-"""Reddit stream via PRAW polling."""
+"""Reddit stream via public Atom RSS feeds — no authentication required."""
 
 from streams.reddit.client import RedditStream
-from streams.reddit.models import RedditPost, RedditComment
+from streams.reddit.models import RedditPost
 
-__all__ = ["RedditStream", "RedditPost", "RedditComment"]
+__all__ = ["RedditStream", "RedditPost"]

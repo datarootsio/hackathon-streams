@@ -8,7 +8,7 @@
 | GTFS-RT — MBTA (default) | ✅ | None | — | Free |
 | GTFS-RT — Translink Brisbane | ✅ | None | — | Free |
 | News API | ✅ | API key | ~2 min | Free (100 req/day) |
-| Reddit | ⏳ needs key | OAuth app | ~5 min | Free |
+| Reddit | ✅ | None | — | Free |
 | GTFS-RT — NYC MTA | ⏳ needs key | API key | ~5 min | Free |
 | GTFS-RT — Bay Area 511 | ⏳ needs key | API key | ~2 min | Free |
 
@@ -146,57 +146,24 @@ The default `poll_interval=900s` (15 min) stays well within this. Each configure
 
 ---
 
-## ⏳ Reddit — OAuth app required
+## ✅ Reddit — no setup required
 
-### 1. Create a Reddit account
+Reddit uses public Atom RSS feeds — no account or API credentials needed.
 
-If you don't have one: **https://www.reddit.com/register**
-
-### 2. Create an OAuth app
-
-1. Go to **https://www.reddit.com/prefs/apps**
-2. Scroll to the bottom and click **"create another app…"**
-3. Fill in the form:
-   - **Name**: anything, e.g. `hackathon-streams`
-   - **App type**: select **script**
-   - **Description**: optional
-   - **About URL**: leave blank
-   - **Redirect URI**: `http://localhost:8080` (required by the form, not actually used)
-4. Click **"create app"**
-
-### 3. Copy your credentials
-
-After creation you'll see a card like this:
-
-```
-hackathon-streams
-personal use script
-aBcDeFgHiJ            ← this is your client_id (under the app name)
-secret: xYzAbCdEfGhIjKlMnOpQrSt   ← this is your client_secret
-```
-
-- **`client_id`**: the short string directly below "personal use script"
-- **`client_secret`**: the value next to "secret"
-
-### 4. Add to `.env`
-
-```bash
-REDDIT_CLIENT_ID=your_client_id
-REDDIT_CLIENT_SECRET=your_client_secret
-REDDIT_USER_AGENT=hackathon-streams/1.0
-```
-
-Reddit's API rules require the `User-Agent` to be descriptive — the default value is fine.
-
-### 5. Test
+Run immediately:
 
 ```bash
 uv run python examples/reddit_example.py
 ```
 
-### Rate limits
+**Optional env var** — override the `User-Agent` header if you want to identify your app:
 
-Read-only OAuth allows 60 requests/minute. PRAW handles this automatically — effectively unlimited for hackathon usage.
+```bash
+# .env (optional)
+REDDIT_USER_AGENT=my-app/1.0 (contact@example.com)
+```
+
+Posts appear within 60–120 seconds (one to two poll cycles). Comments are not available via RSS.
 
 ---
 

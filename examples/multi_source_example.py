@@ -1,8 +1,9 @@
 """
 Multi-source stream example — all 4 sources running simultaneously.
 
-Requires API keys in .env for Reddit, News, and GTFS.
-Wikipedia works out of the box.
+Wikipedia and Reddit work out of the box (no credentials needed).
+News API requires NEWS_API_KEY in .env.
+GTFS defaults to MBTA Boston (also no credentials needed).
 
 Run with:
     uv run python examples/multi_source_example.py
@@ -16,7 +17,7 @@ from dotenv import load_dotenv
 from streams.base import StreamEvent
 from streams.utils.logging import setup_logging
 from streams.wikipedia import WikipediaStream, WikiEdit
-from streams.reddit import RedditStream, RedditPost, RedditComment
+from streams.reddit import RedditStream, RedditPost
 from streams.news import NewsStream, NewsArticle
 from streams.gtfs import GTFSStream, VehiclePosition, TripUpdate, ServiceAlert
 
@@ -35,10 +36,8 @@ async def handle_event(event: StreamEvent) -> None:
                 print(f"{ts} [WIKI] {payload.title} ({payload.delta:+d} bytes) by {payload.user}")
 
         case "reddit":
-            if isinstance(payload, RedditPost):
-                print(f"{ts} [REDDIT POST] r/{payload.subreddit}: {payload.title[:60]}")
-            elif isinstance(payload, RedditComment):
-                print(f"{ts} [REDDIT COMMENT] r/{payload.subreddit} by u/{payload.author}")
+            assert isinstance(payload, RedditPost)
+            print(f"{ts} [REDDIT] r/{payload.subreddit}: {payload.title[:60]}")
 
         case "news":
             assert isinstance(payload, NewsArticle)
@@ -65,13 +64,10 @@ async def main() -> None:
     wiki.on_event(handle_event)
     streams.append(wiki)
 
-    # Reddit — requires keys
-    if os.getenv("REDDIT_CLIENT_ID"):
-        reddit = RedditStream(subreddits=["technology", "science"])
-        reddit.on_event(handle_event)
-        streams.append(reddit)
-    else:
-        print("Skipping Reddit (REDDIT_CLIENT_ID not set)")
+    # Reddit — always on (uses public RSS feeds, no credentials needed)
+    reddit = RedditStream(subreddits=["technology", "science"])
+    reddit.on_event(handle_event)
+    streams.append(reddit)
 
     # News API — requires key
     if os.getenv("NEWS_API_KEY"):

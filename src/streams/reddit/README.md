@@ -1,20 +1,8 @@
 # Reddit Stream
 
-Near-real-time Reddit posts and comments via [PRAW](https://praw.readthedocs.io/).
+Near-real-time Reddit posts via public [Atom RSS feeds](https://www.reddit.com/r/python/new/.rss).
 
-**Requires Reddit OAuth credentials.**
-
-## Setup
-
-1. Go to https://www.reddit.com/prefs/apps
-2. Click "create another app" → choose "script"
-3. Fill in `.env`:
-
-```bash
-REDDIT_CLIENT_ID=your_client_id
-REDDIT_CLIENT_SECRET=your_client_secret
-REDDIT_USER_AGENT=hackathon-streams/1.0
-```
+**No credentials required.**
 
 ## Quick Start
 
@@ -31,46 +19,38 @@ stream = RedditStream(subreddits=["python", "technology"])
 await stream.start()
 
 async for event in stream:
-    item = event.payload
-    if hasattr(item, "title"):  # RedditPost
-        print(f"Post: {item.title} in r/{item.subreddit}")
-    else:                        # RedditComment
-        print(f"Comment in r/{item.subreddit}: {item.body[:80]}")
+    post = event.payload
+    print(f"Post: {post.title} in r/{post.subreddit}")
 ```
 
 ## RedditPost Fields
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `id` | `str` | Reddit submission ID |
+| `id` | `str` | Reddit submission ID (e.g. `abc123`) |
 | `subreddit` | `str` | Subreddit name |
 | `title` | `str` | Post title |
-| `author` | `str` | Username |
-| `url` | `str` | Link URL (or reddit URL for text posts) |
-| `selftext` | `str` | Body text (empty for link posts) |
-| `score` | `int` | Upvotes minus downvotes |
-| `num_comments` | `int` | Comment count |
+| `author` | `str` | Username (without `/u/` prefix) |
+| `permalink` | `str` | Full reddit.com URL |
+| `description` | `str` | HTML body / selftext excerpt |
 | `created_utc` | `datetime` | Submission time (UTC) |
-| `is_self` | `bool` | True for text posts |
-| `link_flair_text` | `str \| None` | Post flair |
-| `permalink` | `str` | Full Reddit URL |
 
-## RedditComment Fields
+## How It Works
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `id` | `str` | Comment ID |
-| `subreddit` | `str` | Subreddit name |
-| `author` | `str` | Username |
-| `body` | `str` | Comment text |
-| `score` | `int` | Score |
-| `created_utc` | `datetime` | Post time (UTC) |
-| `post_id` | `str` | Parent submission ID |
-| `depth` | `int` | Nesting depth (0 = top-level) |
-| `permalink` | `str` | Full Reddit URL |
+- Polls `/r/{subreddit}/new/.rss?limit=25` for each configured subreddit every 60 seconds
+- Deduplicates by post ID across polls — each post is emitted exactly once
+- Uses `xml.etree.ElementTree` (stdlib) to parse the Atom feed; no third-party Reddit library
+- When `subreddits=None`, streams from a built-in list of 100 tech/data/AI subreddits
+
+## Optional Configuration
+
+```bash
+# .env (optional — a sensible default is used automatically)
+REDDIT_USER_AGENT=my-app/1.0 (contact@example.com)
+```
 
 ## Notes
 
-- Read-only OAuth allows ~60 requests/minute; PRAW handles this internally
-- `subreddits=["all"]` streams the entire Reddit firehose
-- New posts typically appear within 5–30 seconds
+- Comments are not available via this approach (they require per-post API requests)
+- New posts typically appear within 60–120 seconds (one to two poll cycles)
+- Reddit may throttle anonymous RSS requests on busy subreddits; the client logs warnings and continues

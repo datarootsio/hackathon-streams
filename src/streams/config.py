@@ -12,10 +12,10 @@ load_dotenv()
 
 @dataclass
 class RedditConfig:
-    client_id: str = field(default_factory=lambda: os.environ["REDDIT_CLIENT_ID"])
-    client_secret: str = field(default_factory=lambda: os.environ["REDDIT_CLIENT_SECRET"])
     user_agent: str = field(
-        default_factory=lambda: os.getenv("REDDIT_USER_AGENT", "hackathon-streams/1.0")
+        default_factory=lambda: os.getenv(
+            "REDDIT_USER_AGENT", "hackathon-streams/1.0 (https://github.com/hackathon-streams)"
+        )
     )
 
     @classmethod

@@ -1,72 +1,60 @@
-"""Data models for Reddit submissions and comments."""
+"""Data models for Reddit posts (parsed from Atom RSS feed)."""
 
 from __future__ import annotations
 
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from datetime import datetime, timezone
+
+_ATOM = "http://www.w3.org/2005/Atom"
 
 
 @dataclass(frozen=True)
 class RedditPost:
-    """A Reddit submission (link or text post)."""
+    """A Reddit submission parsed from the public Atom RSS feed."""
 
     id: str
     subreddit: str
     title: str
     author: str
-    url: str
-    selftext: str
-    score: int
-    num_comments: int
-    created_utc: datetime
-    is_self: bool
-    link_flair_text: str | None
     permalink: str
+    description: str
+    created_utc: datetime
 
     @classmethod
-    def from_submission(cls, submission) -> "RedditPost":
-        """Parse a PRAW Submission object."""
+    def from_atom_entry(cls, entry: ET.Element, subreddit: str) -> "RedditPost":
+        """Parse a single <entry> element from Reddit's Atom feed."""
+
+        def _text(tag: str) -> str:
+            el = entry.find(f"{{{_ATOM}}}{tag}")
+            return el.text or "" if el is not None else ""
+
+        # Post ID: <id>t3_abc123</id>  →  strip "t3_"
+        raw_id = _text("id")
+        post_id = raw_id.replace("t3_", "", 1) if raw_id.startswith("t3_") else raw_id
+
+        # Canonical URL from <link href="..."/>
+        link_el = entry.find(f"{{{_ATOM}}}link")
+        permalink = link_el.get("href", "") if link_el is not None else ""
+
+        # Author: <author><name>/u/username</name></author>  →  strip "/u/"
+        author_el = entry.find(f"{{{_ATOM}}}author/{{{_ATOM}}}name")
+        raw_author = author_el.text or "" if author_el is not None else ""
+        author = raw_author.lstrip("/u/") if raw_author.startswith("/u/") else raw_author
+
+        # Published time
+        updated = _text("updated")
+        if updated:
+            created_utc = datetime.fromisoformat(updated.replace("Z", "+00:00"))
+        else:
+            created_utc = datetime.now(timezone.utc)
+
         return cls(
-            id=submission.id,
-            subreddit=str(submission.subreddit),
-            title=submission.title,
-            author=str(submission.author) if submission.author else "[deleted]",
-            url=submission.url,
-            selftext=submission.selftext or "",
-            score=submission.score,
-            num_comments=submission.num_comments,
-            created_utc=datetime.fromtimestamp(submission.created_utc, tz=timezone.utc),
-            is_self=submission.is_self,
-            link_flair_text=submission.link_flair_text,
-            permalink=f"https://reddit.com{submission.permalink}",
-        )
-
-
-@dataclass(frozen=True)
-class RedditComment:
-    """A Reddit comment."""
-
-    id: str
-    subreddit: str
-    author: str
-    body: str
-    score: int
-    created_utc: datetime
-    post_id: str
-    depth: int
-    permalink: str
-
-    @classmethod
-    def from_comment(cls, comment) -> "RedditComment":
-        """Parse a PRAW Comment object."""
-        return cls(
-            id=comment.id,
-            subreddit=str(comment.subreddit),
-            author=str(comment.author) if comment.author else "[deleted]",
-            body=comment.body or "",
-            score=comment.score,
-            created_utc=datetime.fromtimestamp(comment.created_utc, tz=timezone.utc),
-            post_id=comment.link_id.replace("t3_", ""),
-            depth=comment.depth if hasattr(comment, "depth") else 0,
-            permalink=f"https://reddit.com{comment.permalink}",
+            id=post_id,
+            subreddit=subreddit,
+            title=_text("title"),
+            author=author,
+            permalink=permalink,
+            description=_text("content"),
+            created_utc=created_utc,
         )
