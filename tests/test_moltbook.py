@@ -63,7 +63,7 @@ def test_moltbook_post_frozen():
 def test_moltbook_post_permalink():
     post = MoltbookPost.from_api(SAMPLE_POST)
 
-    assert post.permalink == "https://www.moltbook.com/posts/abc123"
+    assert post.permalink == "https://www.moltbook.com/postg/abc123"
 
 
 def test_moltbook_post_link_url():
