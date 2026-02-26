@@ -1,5 +1,9 @@
 # Claude Instructions
 
+## Commit messages
+
+Never include "Claude" or "Anthropic" in commit messages (no Co-Authored-By lines).
+
 ## Python tooling
 
 Always use `uv` for Python-related commands. Never invoke `.venv/bin/python`, `.venv/bin/pytest`, or bare `python`/`pytest` directly.
