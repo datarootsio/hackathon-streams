@@ -54,6 +54,7 @@ _SINGLE_ENTRY_XML = """\
 
 def test_reddit_post_from_atom_entry():
     import xml.etree.ElementTree as ET
+
     _ATOM = "http://www.w3.org/2005/Atom"
     root = ET.fromstring(_SINGLE_ENTRY_XML)
     entry = root.find(f"{{{_ATOM}}}entry")
@@ -69,6 +70,7 @@ def test_reddit_post_from_atom_entry():
 
 def test_reddit_post_frozen():
     import xml.etree.ElementTree as ET
+
     _ATOM = "http://www.w3.org/2005/Atom"
     root = ET.fromstring(_SINGLE_ENTRY_XML)
     entry = root.find(f"{{{_ATOM}}}entry")
@@ -80,6 +82,7 @@ def test_reddit_post_frozen():
 
 def test_reddit_post_author_strips_prefix():
     import xml.etree.ElementTree as ET
+
     _ATOM = "http://www.w3.org/2005/Atom"
     root = ET.fromstring(_SINGLE_ENTRY_XML)
     entry = root.find(f"{{{_ATOM}}}entry")
@@ -92,6 +95,7 @@ def test_reddit_post_author_strips_prefix():
 
 def test_reddit_post_id_strips_t3_prefix():
     import xml.etree.ElementTree as ET
+
     _ATOM = "http://www.w3.org/2005/Atom"
     root = ET.fromstring(_SINGLE_ENTRY_XML)
     entry = root.find(f"{{{_ATOM}}}entry")
@@ -123,6 +127,7 @@ def test_parse_rss_invalid_xml():
 def test_reddit_stream_item_id():
     stream = RedditStream(subreddits=["python"])
     import xml.etree.ElementTree as ET
+
     _ATOM_NS = "http://www.w3.org/2005/Atom"
     root = ET.fromstring(_SINGLE_ENTRY_XML)
     entry = root.find(f"{{{_ATOM_NS}}}entry")

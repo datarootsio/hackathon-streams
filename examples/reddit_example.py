@@ -1,4 +1,4 @@
-"""
+`"""
 Reddit near-real-time post stream example.
 
 No credentials required — uses public Atom RSS feeds.
@@ -11,9 +11,8 @@ import asyncio
 
 from dotenv import load_dotenv
 
-from streams.reddit import RedditStream, RedditPost
+from streams.reddit import RedditPost, RedditStream
 from streams.utils.logging import setup_logging
-
 
 load_dotenv()
 
@@ -35,6 +34,7 @@ async def main() -> None:
     stream = RedditStream(
         subreddits=["technology", "science", "python"],
     )
+    stream.poll_interval = 15.0
     poll_interval = stream.poll_interval
 
     print("Starting Reddit RSS poll stream…")
