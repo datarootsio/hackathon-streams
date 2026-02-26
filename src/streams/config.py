@@ -34,6 +34,16 @@ class NewsConfig:
 
 
 @dataclass
+class MoltbookConfig:
+    api_key: str = field(default_factory=lambda: os.environ["MOLTBOOK_API_KEY"])
+    base_url: str = "https://www.moltbook.com/api/v1"
+
+    @classmethod
+    def from_env(cls) -> "MoltbookConfig":
+        return cls()
+
+
+@dataclass
 class GTFSConfig:
     feed_url: str = field(
         default_factory=lambda: os.getenv(

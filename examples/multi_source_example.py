@@ -20,6 +20,7 @@ from streams.wikipedia import WikipediaStream, WikiEdit
 from streams.reddit import RedditStream, RedditPost
 from streams.news import NewsStream, NewsArticle
 from streams.gtfs import GTFSStream, VehiclePosition, TripUpdate, ServiceAlert
+from streams.moltbook import MoltbookStream, MoltbookPost
 
 load_dotenv()
 
@@ -53,6 +54,10 @@ async def handle_event(event: StreamEvent) -> None:
             elif isinstance(payload, ServiceAlert):
                 print(f"{ts} [GTFS ALERT] {payload.header[:60]}")
 
+        case "moltbook":
+            assert isinstance(payload, MoltbookPost)
+            print(f"{ts} [MOLTBOOK] m/{payload.submolt}: {payload.title[:60]}")
+
 
 async def main() -> None:
     setup_logging()
@@ -84,6 +89,14 @@ async def main() -> None:
         streams.append(gtfs)
     else:
         print("Skipping GTFS (GTFS_FEED_URL not set)")
+
+    # Moltbook — requires API key
+    if os.getenv("MOLTBOOK_API_KEY"):
+        moltbook = MoltbookStream()
+        moltbook.on_event(handle_event)
+        streams.append(moltbook)
+    else:
+        print("Skipping Moltbook (MOLTBOOK_API_KEY not set)")
 
     print(f"\nStarting {len(streams)} stream(s)… Press Ctrl+C to stop.\n")
 

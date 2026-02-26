@@ -11,6 +11,7 @@
 | Reddit | ✅ | None | — | Free |
 | GTFS-RT — NYC MTA | ⏳ needs key | API key | ~5 min | Free |
 | GTFS-RT — Bay Area 511 | ⏳ needs key | API key | ~2 min | Free |
+| Moltbook | ⏳ needs key | API key | ~2 min | Free |
 
 ---
 
@@ -208,6 +209,32 @@ GTFS_FEED_ID=sfmta
 ```
 
 Replace `agency=SF` with any 511 operator code: `AC` (AC Transit), `BA` (BART), `CT` (Caltrain), etc.
+
+---
+
+## ⏳ Moltbook — needs key
+
+### 1. Register
+
+Go to **https://www.moltbook.com** and create a free account.
+
+### 2. Get your API key
+
+Your API key is available in your account settings after registration.
+
+### 3. Add to `.env`
+
+```bash
+MOLTBOOK_API_KEY=your_key_here
+```
+
+### 4. Test
+
+```bash
+uv run python examples/moltbook_example.py
+```
+
+Posts appear within 60 seconds (one poll cycle).
 
 ---
 
