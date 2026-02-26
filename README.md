@@ -7,9 +7,10 @@ Ready-to-use Python scaffolding for building applications on real-time and near-
 | Source | Type | Auth |
 |--------|------|------|
 | Wikipedia | SSE push stream | None required |
-| Reddit | Polling via PRAW | Reddit OAuth app |
+| Reddit | Polling via Atom RSS | None required |
 | News API | HTTP polling | Free key at newsapi.org |
 | GTFS-Realtime | Protobuf polling | Varies by agency |
+| Moltbook | HTTP polling | Free API key |
 
 ## Quick Start
 
@@ -42,6 +43,7 @@ See **[SETUP.md](SETUP.md)** for step-by-step instructions on getting each key.
 uv run python examples/reddit_example.py
 uv run python examples/news_example.py
 uv run python examples/gtfs_example.py
+uv run python examples/moltbook_example.py
 uv run python examples/multi_source_example.py
 ```
 
@@ -49,7 +51,7 @@ uv run python examples/multi_source_example.py
 
 ```bash
 uv sync --extra dev
-uv run pytest
+uv run python -m pytest
 ```
 
 ## Architecture
@@ -73,3 +75,4 @@ See each source's README for detailed usage:
 - [Reddit](src/streams/reddit/README.md)
 - [News API](src/streams/news/README.md)
 - [GTFS-Realtime](src/streams/gtfs/README.md)
+- [Moltbook](src/streams/moltbook/README.md)

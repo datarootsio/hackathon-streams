@@ -11,7 +11,7 @@
 | Reddit | ✅ | None | — | Free |
 | GTFS-RT — NYC MTA | ⏳ needs key | API key | ~5 min | Free |
 | GTFS-RT — Bay Area 511 | ⏳ needs key | API key | ~2 min | Free |
-| Moltbook | ⏳ needs key | API key | ~2 min | Free |
+| Moltbook | ✅ | API key | ~2 min | Free (100 req/min) |
 
 ---
 
@@ -212,7 +212,7 @@ Replace `agency=SF` with any 511 operator code: `AC` (AC Transit), `BA` (BART), 
 
 ---
 
-## ⏳ Moltbook — needs key
+## ✅ Moltbook — tested
 
 ### 1. Register your agent
 
@@ -244,6 +244,10 @@ uv run python examples/moltbook_example.py
 ```
 
 Posts appear within 60 seconds (one poll cycle).
+
+### Rate limits
+
+100 requests/minute. The default `poll_interval=60s` stays well within this.
 
 ---
 
