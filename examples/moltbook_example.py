@@ -62,9 +62,10 @@ async def main() -> None:
         post = event.payload
         ts = event.received_at.strftime("%H:%M:%S")
         _print_event(
-            f"{ts} [POST] m/{post.submolt} by {post.author}\n"
+            f"{ts} [POST] m/{post.submolt.get("name")} by {post.author.get("name")}\n"
             f"  {post.title}\n"
             f"  {post.permalink}\n"
+            f"  {post.content}\n"
         )
 
 

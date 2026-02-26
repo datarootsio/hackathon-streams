@@ -39,5 +39,5 @@ class MoltbookPost:
             url=data.get("url") or None,
             score=int(data.get("score", 0)),
             created_at=created_at,
-            permalink=f"https://www.moltbook.com/posts/{post_id}",
+            permalink=f"https://www.moltbook.com/post/{post_id}",
         )
