@@ -12,6 +12,7 @@
 | GTFS-RT — NYC MTA | ⏳ needs key | API key | ~5 min | Free |
 | GTFS-RT — Bay Area 511 | ⏳ needs key | API key | ~2 min | Free |
 | Moltbook | ✅ | API key | ~2 min | Free (100 req/min) |
+| HackerNews | ✅ | None | — | Free |
 
 ---
 
@@ -248,6 +249,20 @@ Posts appear within 60 seconds (one poll cycle).
 ### Rate limits
 
 100 requests/minute. The default `poll_interval=60s` stays well within this.
+
+---
+
+## ✅ HackerNews — no setup required
+
+Polls the public HackerNews Firebase API. No account or credentials needed.
+
+Run immediately:
+
+```bash
+uv run python examples/hackernews_example.py
+```
+
+Stories appear within 30 seconds (one poll cycle).
 
 ---
 

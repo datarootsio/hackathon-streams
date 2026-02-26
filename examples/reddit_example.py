@@ -1,4 +1,4 @@
-`"""
+"""
 Reddit near-real-time post stream example.
 
 No credentials required — uses public Atom RSS feeds.

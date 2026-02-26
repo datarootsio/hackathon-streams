@@ -44,6 +44,15 @@ class MoltbookConfig:
 
 
 @dataclass
+class HackerNewsConfig:
+    base_url: str = "https://hacker-news.firebaseio.com/v0"
+
+    @classmethod
+    def from_env(cls) -> "HackerNewsConfig":
+        return cls()
+
+
+@dataclass
 class GTFSConfig:
     feed_url: str = field(
         default_factory=lambda: os.getenv(

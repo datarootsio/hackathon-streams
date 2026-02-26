@@ -178,7 +178,7 @@ class RedditStream(PollingStream[RedditPost]):
         config: RedditConfig | None = None,
     ) -> None:
         super().__init__()
-        self._subreddits = subreddits if subreddits is not None else _DEFAULT_SUBREDDITS
+        self._subreddits = subreddits or _DEFAULT_SUBREDDITS
         self._config = config or RedditConfig.from_env()
 
     async def _fetch_batch(self) -> list[RedditPost]:

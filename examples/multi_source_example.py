@@ -1,7 +1,7 @@
 """
-Multi-source stream example — all 4 sources running simultaneously.
+Multi-source stream example — all sources running simultaneously.
 
-Wikipedia and Reddit work out of the box (no credentials needed).
+Wikipedia, Reddit, and HackerNews work out of the box (no credentials needed).
 News API requires NEWS_API_KEY in .env.
 GTFS defaults to MBTA Boston (also no credentials needed).
 
@@ -21,6 +21,7 @@ from streams.reddit import RedditStream, RedditPost
 from streams.news import NewsStream, NewsArticle
 from streams.gtfs import GTFSStream, VehiclePosition, TripUpdate, ServiceAlert
 from streams.moltbook import MoltbookStream, MoltbookPost
+from streams.hackernews import HackerNewsStream, HNStory
 
 load_dotenv()
 
@@ -57,6 +58,10 @@ async def handle_event(event: StreamEvent) -> None:
         case "moltbook":
             assert isinstance(payload, MoltbookPost)
             print(f"{ts} [MOLTBOOK] m/{payload.submolt}: {payload.title[:60]}")
+
+        case "hackernews":
+            assert isinstance(payload, HNStory)
+            print(f"{ts} [HN] {payload.title[:70]} (+{payload.score})")
 
 
 async def main() -> None:
@@ -97,6 +102,11 @@ async def main() -> None:
         streams.append(moltbook)
     else:
         print("Skipping Moltbook (MOLTBOOK_API_KEY not set)")
+
+    # HackerNews — no auth needed
+    hn = HackerNewsStream()
+    hn.on_event(handle_event)
+    streams.append(hn)
 
     print(f"\nStarting {len(streams)} stream(s)… Press Ctrl+C to stop.\n")
 
