@@ -12,6 +12,7 @@ Ready-to-use Python scaffolding for building applications on real-time and near-
 | GTFS-Realtime | Protobuf polling | Varies by agency |
 | Moltbook | HTTP polling | Free API key |
 | HackerNews | HTTP polling | None required |
+| Bluesky | WebSocket push stream | None required |
 
 ## Quick Start
 
@@ -46,6 +47,7 @@ uv run python examples/news_example.py
 uv run python examples/gtfs_example.py
 uv run python examples/moltbook_example.py
 uv run python examples/hackernews_example.py
+uv run python examples/bluesky_example.py
 uv run python examples/multi_source_example.py
 ```
 
@@ -79,3 +81,4 @@ See each source's README for detailed usage:
 - [GTFS-Realtime](src/streams/gtfs/README.md)
 - [Moltbook](src/streams/moltbook/README.md)
 - [HackerNews](src/streams/hackernews/README.md)
+- [Bluesky](src/streams/bluesky/README.md)

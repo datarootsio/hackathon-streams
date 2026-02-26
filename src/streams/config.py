@@ -53,6 +53,15 @@ class HackerNewsConfig:
 
 
 @dataclass
+class BlueskyConfig:
+    base_url: str = "wss://jetstream2.us-east.bsky.network/subscribe"
+
+    @classmethod
+    def from_env(cls) -> "BlueskyConfig":
+        return cls()
+
+
+@dataclass
 class GTFSConfig:
     feed_url: str = field(
         default_factory=lambda: os.getenv(

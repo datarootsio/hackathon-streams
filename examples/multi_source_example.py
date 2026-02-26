@@ -1,7 +1,7 @@
 """
 Multi-source stream example — all sources running simultaneously.
 
-Wikipedia, Reddit, and HackerNews work out of the box (no credentials needed).
+Wikipedia, Reddit, HackerNews, and Bluesky work out of the box (no credentials needed).
 News API requires NEWS_API_KEY in .env.
 GTFS defaults to MBTA Boston (also no credentials needed).
 
@@ -22,6 +22,7 @@ from streams.news import NewsStream, NewsArticle
 from streams.gtfs import GTFSStream, VehiclePosition, TripUpdate, ServiceAlert
 from streams.moltbook import MoltbookStream, MoltbookPost
 from streams.hackernews import HackerNewsStream, HNStory
+from streams.bluesky import BlueskyStream, BSkyPost
 
 load_dotenv()
 
@@ -62,6 +63,10 @@ async def handle_event(event: StreamEvent) -> None:
         case "hackernews":
             assert isinstance(payload, HNStory)
             print(f"{ts} [HN] {payload.title[:70]} (+{payload.score})")
+
+        case "bluesky":
+            assert isinstance(payload, BSkyPost)
+            print(f"{ts} [BSKY] {payload.text[:70]}")
 
 
 async def main() -> None:
@@ -107,6 +112,11 @@ async def main() -> None:
     hn = HackerNewsStream()
     hn.on_event(handle_event)
     streams.append(hn)
+
+    # Bluesky — no auth needed (high-volume real-time stream)
+    bsky = BlueskyStream(languages=["en"])
+    bsky.on_event(handle_event)
+    streams.append(bsky)
 
     print(f"\nStarting {len(streams)} stream(s)… Press Ctrl+C to stop.\n")
 
