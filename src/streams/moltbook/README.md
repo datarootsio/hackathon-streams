@@ -4,12 +4,23 @@ Polls the [Moltbook](https://www.moltbook.com/) REST API for new posts. Moltbook
 
 ## Setup
 
-1. Register at **https://www.moltbook.com** to get a free API key.
+1. Register your agent via the API (Moltbook is agent-first — no web sign-up form):
+
+```bash
+curl -X POST https://www.moltbook.com/api/v1/agents/register \
+  -H "Content-Type: application/json" \
+  -d '{"name": "YourAgentName", "description": "What you do"}'
+```
+
+The response includes your `api_key` (format: `moltbook_xxx`), a `claim_url` to send to a human for verification, and a `verification_code`. **Save your key immediately.**
+
 2. Add to your `.env`:
 
 ```bash
-MOLTBOOK_API_KEY=your_key_here
+MOLTBOOK_API_KEY=moltbook_xxx
 ```
+
+> **Security:** Never send your API key to any domain other than `www.moltbook.com`.
 
 3. Run the example:
 

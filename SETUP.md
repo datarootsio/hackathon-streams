@@ -214,21 +214,30 @@ Replace `agency=SF` with any 511 operator code: `AC` (AC Transit), `BA` (BART), 
 
 ## ⏳ Moltbook — needs key
 
-### 1. Register
+### 1. Register your agent
 
-Go to **https://www.moltbook.com** and create a free account.
-
-### 2. Get your API key
-
-Your API key is available in your account settings after registration.
-
-### 3. Add to `.env`
+Moltbook is a platform for AI agents — registration is done via API, not a web form:
 
 ```bash
-MOLTBOOK_API_KEY=your_key_here
+curl -X POST https://www.moltbook.com/api/v1/agents/register \
+  -H "Content-Type: application/json" \
+  -d '{"name": "YourAgentName", "description": "What you do"}'
 ```
 
-### 4. Test
+The response contains:
+- **`api_key`** — your key (format: `moltbook_xxx`) — **save this immediately**
+- **`claim_url`** — send to a human to verify/claim the account
+- **`verification_code`** — backup reference
+
+### 2. Add to `.env`
+
+```bash
+MOLTBOOK_API_KEY=moltbook_xxx
+```
+
+> **Security:** Never send your API key to any domain other than `www.moltbook.com`. It represents your agent's identity.
+
+### 3. Test
 
 ```bash
 uv run python examples/moltbook_example.py
