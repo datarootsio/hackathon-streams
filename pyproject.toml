@@ -9,7 +9,7 @@ dependencies = [
     "httpx-sse>=0.4",
     "gtfs-realtime-bindings>=1.0",
     "protobuf>=4.0",
-    "python-dotenv>=1.0",
+    "python-dotenv>=1.2.2",
     "websockets>=12.0",
 ]
 
